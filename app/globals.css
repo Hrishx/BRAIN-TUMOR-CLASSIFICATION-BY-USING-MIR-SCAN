@@ -1,0 +1,217 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated to medical theme with emerald green primary and professional neutrals */
+  --background: oklch(1 0 0); /* Pure white */
+  --foreground: oklch(0.278 0 0); /* Dark gray #1f2937 */
+  --card: oklch(0.973 0.005 264.052); /* Light slate #f1f5f9 */
+  --card-foreground: oklch(0.556 0.014 257.348); /* Slate gray #475569 */
+  --popover: oklch(1 0 0); /* White */
+  --popover-foreground: oklch(0.278 0 0); /* Dark gray */
+  --primary: oklch(0.598 0.207 164.38); /* Emerald-600 #059669 */
+  --primary-foreground: oklch(1 0 0); /* White */
+  --secondary: oklch(0.696 0.17 162.48); /* Emerald-500 #10b981 */
+  --secondary-foreground: oklch(1 0 0); /* White */
+  --muted: oklch(0.973 0.005 264.052); /* Light slate */
+  --muted-foreground: oklch(0.556 0.014 257.348); /* Slate gray */
+  --accent: oklch(0.696 0.17 162.48); /* Emerald-500 */
+  --accent-foreground: oklch(1 0 0); /* White */
+  --destructive: oklch(0.577 0.245 27.325); /* Orange for errors */
+  --destructive-foreground: oklch(1 0 0); /* White */
+  --border: oklch(0.922 0.014 257.348); /* Light border #d1d5db */
+  --input: oklch(1 0 0); /* White input background */
+  --ring: oklch(0.598 0.207 164.38 / 0.5); /* Emerald ring with opacity */
+  --chart-1: oklch(0.598 0.207 164.38); /* Emerald */
+  --chart-2: oklch(0.696 0.17 162.48); /* Light emerald */
+  --chart-3: oklch(0.556 0.014 257.348); /* Slate */
+  --chart-4: oklch(0.278 0 0); /* Dark gray */
+  --chart-5: oklch(0.627 0.265 303.9); /* Teal */
+  --radius: 0.5rem; /* Medical interface radius */
+  --sidebar: oklch(0.973 0.005 264.052); /* Light slate */
+  --sidebar-foreground: oklch(0.278 0 0); /* Dark gray */
+  --sidebar-primary: oklch(0.598 0.207 164.38); /* Emerald */
+  --sidebar-primary-foreground: oklch(1 0 0); /* White */
+  --sidebar-accent: oklch(0.696 0.17 162.48); /* Light emerald */
+  --sidebar-accent-foreground: oklch(1 0 0); /* White */
+  --sidebar-border: oklch(0.922 0.014 257.348); /* Light border */
+  --sidebar-ring: oklch(0.598 0.207 164.38 / 0.5); /* Emerald ring */
+}
+
+.dark {
+  /* Dark mode with medical theme consistency */
+  --background: oklch(0.145 0 0); /* Dark background */
+  --foreground: oklch(0.985 0 0); /* Light text */
+  --card: oklch(0.205 0 0); /* Dark card */
+  --card-foreground: oklch(0.985 0 0); /* Light text on cards */
+  --popover: oklch(0.145 0 0); /* Dark popover */
+  --popover-foreground: oklch(0.985 0 0); /* Light text */
+  --primary: oklch(0.696 0.17 162.48); /* Lighter emerald for dark mode */
+  --primary-foreground: oklch(0.145 0 0); /* Dark text on primary */
+  --secondary: oklch(0.598 0.207 164.38); /* Darker emerald */
+  --secondary-foreground: oklch(1 0 0); /* White text */
+  --muted: oklch(0.269 0 0); /* Muted dark */
+  --muted-foreground: oklch(0.708 0 0); /* Muted text */
+  --accent: oklch(0.696 0.17 162.48); /* Light emerald */
+  --accent-foreground: oklch(0.145 0 0); /* Dark text */
+  --destructive: oklch(0.577 0.245 27.325); /* Orange */
+  --destructive-foreground: oklch(1 0 0); /* White */
+  --border: oklch(0.269 0 0); /* Dark border */
+  --input: oklch(0.205 0 0); /* Dark input */
+  --ring: oklch(0.696 0.17 162.48 / 0.5); /* Light emerald ring */
+  --chart-1: oklch(0.696 0.17 162.48); /* Light emerald */
+  --chart-2: oklch(0.598 0.207 164.38); /* Emerald */
+  --chart-3: oklch(0.708 0 0); /* Light gray */
+  --chart-4: oklch(0.985 0 0); /* White */
+  --chart-5: oklch(0.627 0.265 303.9); /* Teal */
+  --sidebar: oklch(0.205 0 0); /* Dark sidebar */
+  --sidebar-foreground: oklch(0.985 0 0); /* Light text */
+  --sidebar-primary: oklch(0.696 0.17 162.48); /* Light emerald */
+  --sidebar-primary-foreground: oklch(0.145 0 0); /* Dark text */
+  --sidebar-accent: oklch(0.598 0.207 164.38); /* Emerald */
+  --sidebar-accent-foreground: oklch(1 0 0); /* White */
+  --sidebar-border: oklch(0.269 0 0); /* Dark border */
+  --sidebar-ring: oklch(0.696 0.17 162.48 / 0.5); /* Light emerald ring */
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Medical interface specific styles */
+.medical-gradient {
+  background: linear-gradient(135deg, oklch(0.598 0.207 164.38) 0%, oklch(0.696 0.17 162.48) 100%);
+}
+
+.scan-overlay {
+  background: linear-gradient(90deg, transparent 0%, oklch(0.598 0.207 164.38 / 0.1) 50%, transparent 100%);
+}
+
+/* Medical-specific animations and utilities */
+@keyframes pulse-medical {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes scan-line {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+@keyframes float-molecule {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(180deg);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-102 {
+  to {
+    transform: scale(1.02);
+  }
+}
+
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.animate-pulse-medical {
+  animation: pulse-medical 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-scan-line {
+  animation: scan-line 3s linear infinite;
+}
+
+.animate-float-molecule {
+  animation: float-molecule 6s ease-in-out infinite;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out forwards;
+}
+
+.hover\:scale-102:hover {
+  animation: scale-102 0.2s ease-out forwards;
+}
+
+.animate-heartbeat {
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
